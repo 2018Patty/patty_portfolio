@@ -1,36 +1,397 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# One-Page Web Portfolio
 
-## Getting Started
+เว็บพอร์ตโฟลิโอหน้าเดียว พัฒนาด้วย **Next.js (App Router) + TypeScript + Tailwind CSS + shadcn/ui** โดยเน้นแนวคิด **Component-Based Development** การส่งข้อมูลระหว่าง Component ด้วย `props` และการแสดงข้อมูลแบบ Dynamic ด้วย Array และ `map()`
 
-First, run the development server:
+---
+
+## 1. วัตถุประสงค์ของโปรเจกต์
+
+เมื่อพัฒนาโปรเจกต์นี้เสร็จ ผู้เรียนควรสามารถ
+
+- สร้างโครงสร้างหน้าเว็บด้วย Semantic HTML
+- จัด Layout ด้วย Flexbox และ CSS Grid
+- ออกแบบหน้าเว็บด้วย Tailwind CSS Utility Classes
+- ใช้ Component สำเร็จรูปจาก shadcn/ui (Button, Sheet ฯลฯ) ร่วมกับการปรับแต่งของตัวเอง
+- จัดการเว็บไซต์ที่รองรับทั้ง Mobile และ Desktop
+- ออกแบบเว็บไซต์แบบแบ่งเป็น React Component
+- เข้าใจหน้าที่ของแต่ละ Component ย่อย
+- ส่งข้อมูลเข้าสู่ Component ด้วย `props`
+- แสดงข้อมูลหลายรายการด้วย Array และ `map()`
+- จัดโครงสร้างโปรเจกต์ Next.js แบบ App Router ร่วมกับ TypeScript
+
+---
+
+## 2. ผลลัพธ์ที่ต้องพัฒนา
+
+เว็บไซต์ Portfolio หน้าเดียว ประกอบด้วยส่วนต่าง ๆ ดังนี้
+
+1. **Navbar** — เมนูนำทางของ Portfolio (ทำเสร็จแล้ว รองรับทั้ง Desktop menu และ Mobile menu ผ่าน `Sheet`)
+2. **Hero Section** — รูปภาพ ชื่อ คำแนะนำตัว และปุ่มเรียกให้ทำสิ่งต่อไป
+3. **About Section** — ประวัติย่อและความสนใจ
+4. **Skills Section** — รายการทักษะ
+5. **Projects Section** — ผลงานอย่างน้อย 3 ผลงาน
+6. **Contact Section** — ช่องทางการติดต่อ
+7. **Footer** — เชิงอรรถของเว็บไซต์และข้อมูลลิขสิทธิ์
+
+> ปัจจุบันมีเพียง `Navbar` ที่พัฒนาเสร็จแล้ว ส่วนที่เหลือ (`Hero`, `About`, `Skill`, `Project`, `Contact`, `Footer`) ถูก comment ไว้ใน `app/page.tsx` เป็นจุดที่ต้องพัฒนาต่อ
+
+โครงสร้างของหน้าเว็บ
+
+```text
+Home Page (app/page.tsx)
+└── Navbar          ✅ เสร็จแล้ว
+└── Hero             ⏳ ยังไม่สร้าง
+└── About             ⏳ ยังไม่สร้าง
+└── Skill               ⏳ ยังไม่สร้าง
+└── Project              ⏳ ยังไม่สร้าง
+└── Contact                ⏳ ยังไม่สร้าง
+└── Footer                   ⏳ ยังไม่สร้าง
+```
+
+---
+
+## 3. เทคโนโลยีที่ใช้
+
+- TypeScript
+- React 19
+- Next.js 16 (App Router)
+- Tailwind CSS v4
+- shadcn/ui (Button, Sheet)
+- lucide-react (ไอคอน)
+- Git และ GitHub (สำหรับจัดเก็บ Source Code)
+
+---
+
+## 4. สิ่งที่ต้องมีก่อนเริ่ม
+
+ก่อนเริ่มพัฒนา ควรติดตั้งเครื่องมือต่อไปนี้
+
+- [Node.js](https://nodejs.org/)
+- Visual Studio Code หรือ Code Editor ที่ถนัด
+- Git (แนะนำสำหรับการควบคุมเวอร์ชันของโค้ด)
+
+ตรวจสอบว่า Node.js และ npm พร้อมใช้งาน
+
+```bash
+node -v
+npm -v
+```
+
+---
+
+## 5. การติดตั้งโปรเจกต์
+
+Clone หรือดาวน์โหลดโปรเจกต์นี้ จากนั้นติดตั้ง dependency
+
+```bash
+npm install
+```
+
+เริ่ม Development Server
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+เปิดเว็บที่
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```text
+http://localhost:3000
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+หยุดการทำงานของ Server ด้วย
 
-## Learn More
+```text
+Ctrl + C
+```
 
-To learn more about Next.js, take a look at the following resources:
+---
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## 6. โครงสร้างโปรเจกต์
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```text
+patty_portfolio/
+├── app/
+│   ├── components/
+│   │   └── navbar.tsx
+│   ├── globals.css
+│   ├── layout.tsx
+│   └── page.tsx
+│
+├── components/
+│   └── ui/
+│       ├── button.tsx
+│       └── sheet.tsx
+│
+├── lib/
+│   └── utils.ts
+│
+├── public/
+│   ├── file.svg
+│   ├── globe.svg
+│   ├── next.svg
+│   ├── vercel.svg
+│   └── window.svg
+│
+├── components.json
+├── package.json
+└── README.md
+```
 
-## Deploy on Vercel
+- `app/components/` — เก็บ Component ของหน้า Portfolio (Navbar, Hero, About ฯลฯ)
+- `components/ui/` — เก็บ Component สำเร็จรูปจาก shadcn/ui
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+---
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## 7. Root Layout
+
+ไฟล์ `app/layout.tsx` เป็นไฟล์ที่ครอบทุกหน้าของเว็บไซต์ กำหนดฟอนต์ (Geist, Pridi, Google Sans) และโครงสร้าง `<html>` / `<body>` หลัก
+
+```tsx
+import type { Metadata } from "next";
+import "./globals.css";
+
+export const metadata: Metadata = {
+  title: "Create Next App",
+  description: "Generated by create next app",
+};
+
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
+  return (
+    <html lang="en">
+      <body className="font-display min-h-full flex flex-col">
+        {children}
+      </body>
+    </html>
+  );
+}
+```
+
+`children` คือเนื้อหาจากไฟล์ `page.tsx` หรือหน้าที่กำลังถูกโหลดอยู่
+
+---
+
+## 8. หน้าหลักของเว็บไซต์
+
+ไฟล์ `app/page.tsx` เป็นจุดที่นำแต่ละ Section มาประกอบกันเป็นหน้า Portfolio
+
+```tsx
+import Navbar from "./components/navbar";
+
+const Page = () => {
+  return (
+    <>
+      <Navbar />
+      {/* <Hero />
+      <About />
+      <Skill />
+      <Project />
+      <Contact />
+      <Footer /> */}
+    </>
+  );
+};
+
+export default Page;
+```
+
+เมื่อพัฒนา Component ใหม่เสร็จ ให้ import เข้ามาแล้วเอาคอมเมนต์ (`{/* ... */}`) ออกทีละส่วน
+
+---
+
+## 9. Navbar Component
+
+ไฟล์ `app/components/navbar.tsx` ใช้ shadcn/ui `Button` และ `Sheet` ร่วมกัน
+
+```tsx
+export default function Navbar() {
+  return (
+    <header className="sticky top-0 z-50 w-full border-b bg-background">
+      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 md:px-6">
+        <Link href="#home" className="text-xl font-bold">
+          Pattaraporn Warintarawej
+        </Link>
+
+        <nav className="hidden items-center gap-1 md:flex">
+          {/* เมนู Home / About / Skills / Projects / Contact */}
+        </nav>
+
+        <Sheet>
+          {/* เมนู Mobile แบบ Hamburger */}
+        </Sheet>
+      </div>
+    </header>
+  );
+}
+```
+
+- เมนู Desktop ใช้ `<nav>` ที่ `hidden` บนจอเล็กและ `md:flex` บนจอ Tablet ขึ้นไป
+- เมนู Mobile ใช้ `Sheet` ของ shadcn/ui แสดงเมื่อกดปุ่ม `Menu` (จาก `lucide-react`)
+
+---
+
+## 10. Container มาตรฐาน
+
+เพื่อให้ทุก Section กว้างเท่ากันและอยู่กึ่งกลาง ให้ใช้ Container รูปแบบเดียวกันในทุก Section ใหม่
+
+```tsx
+<div className="mx-auto w-full max-w-6xl px-4 md:px-6">
+  {/* Section content */}
+</div>
+```
+
+| Class | หน้าที่ |
+|---|---|
+| `mx-auto` | จัดให้อยู่กึ่งกลาง |
+| `w-full` | เต็มความกว้างที่มีอยู่ |
+| `max-w-6xl` | กำหนดความกว้างสูงสุด |
+| `px-4` | ระยะขอบซ้าย-ขวาบน Mobile |
+| `md:px-6` | เพิ่มระยะขอบบน Tablet/Desktop |
+
+---
+
+## 11. Smooth Scrolling
+
+เพิ่มในไฟล์ `app/globals.css`
+
+```css
+@import "tailwindcss";
+
+html {
+  scroll-behavior: smooth;
+}
+```
+
+ลิงก์ใน Navbar ต้องชี้ตรงกับ `id` ของแต่ละ Section
+
+```tsx
+<Link href="#projects">Projects</Link>
+```
+
+```tsx
+<section id="projects">
+  {/* Projects content */}
+</section>
+```
+
+---
+
+## 12. Skills / Projects Component และการใช้ `map()`
+
+เมื่อสร้าง `Skill` และ `Project` Component ให้เก็บข้อมูลเป็น Array แล้ววนแสดงผลด้วย `map()` เช่น
+
+```tsx
+const skills = ["HTML", "CSS", "TypeScript", "React", "Next.js", "Tailwind CSS", "Git"];
+
+export default function Skill() {
+  return (
+    <section id="skills" className="scroll-mt-20 py-20">
+      <div className="mx-auto w-full max-w-6xl px-4 md:px-6">
+        <h2 className="text-center text-3xl font-bold">My Skills</h2>
+
+        <div className="mt-10 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-7">
+          {skills.map((skill) => (
+            <div key={skill} className="rounded-xl border p-5 text-center font-semibold">
+              {skill}
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+```
+
+สำหรับผลงาน แนะนำให้แยก `ProjectCard` เป็น Component ย่อยที่รับข้อมูลผ่าน `props` (`title`, `description`, `technology`, `link`) แล้ว `Project` วนลูปเรียกใช้ด้วย `map()`
+
+---
+
+## 13. Responsive Design ที่ใช้ในโปรเจกต์
+
+โปรเจกต์นี้ใช้แนวคิด Mobile-First โดยเขียนรูปแบบสำหรับ Mobile ก่อน แล้วใช้ Prefix เพื่อปรับหน้าตาที่หน้าจอใหญ่ขึ้น
+
+```text
+sm:  Small screen
+md:  Medium screen
+lg:  Large screen
+xl:  Extra-large screen
+```
+
+ตัวอย่าง
+
+```tsx
+<div className="flex flex-col md:flex-row">
+```
+
+```tsx
+<div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
+```
+
+---
+
+## 14. คำสั่งที่ใช้บ่อย
+
+```bash
+# เริ่ม Development Server
+npm run dev
+
+# สร้าง Production Build
+npm run build
+
+# เริ่ม Production Server หลัง Build
+npm start
+
+# ตรวจสอบโค้ดด้วย ESLint
+npm run lint
+```
+
+---
+
+## 15. Checklist ก่อนส่งงาน
+
+- [x] เริ่มโปรเจกต์ด้วย `npm run dev` ได้
+- [x] Navbar ทำงานได้และเชื่อมลิงก์ไปยังแต่ละ Section
+- [ ] มี Hero, About, Skills, Projects, Contact และ Footer ครบ
+- [ ] มีผลงานอย่างน้อย 3 รายการใน Projects
+- [ ] มี Component ที่รับ Props (เช่น `ProjectCard`)
+- [ ] มีการใช้ Array และ `map()`
+- [ ] หน้าเว็บรองรับ Mobile
+- [ ] ไม่มี Error ใน Browser Console
+- [ ] ข้อมูลส่วนตัวและช่องทางติดต่อถูกต้อง
+- [ ] เช็คภาพหน้าจอ Desktop และ Mobile
+
+---
+
+## 16. แนวทางต่อยอด
+
+หลังจากพัฒนา Portfolio หน้าเดียวเสร็จ สามารถต่อยอดได้ตามลำดับนี้
+
+```text
+One-Page Portfolio
+        │
+เปิด/ปิด Mobile Menu ด้วย useState (ปัจจุบันใช้ Sheet ของ shadcn/ui)
+        │
+Dark Mode
+        │
+Event Handling
+        │
+หลายหน้าและ Next.js Routing
+        │
+Project Detail Page
+        │
+ดึงข้อมูลจาก API
+        │
+เพิ่มฟอร์มติดต่อ
+        │
+Deploy เว็บไซต์
+```
+
+---
+
+## License
+
+โปรเจกต์นี้จัดทำขึ้นเพื่อการศึกษาและใช้เป็นพอร์ตโฟลิโอส่วนตัว
